@@ -2,7 +2,7 @@ RwLoadSpecificationV2 {
   #specName: 'SortFunctions',
   #projectName : 'SortFunctions',
   #gitUrl : 'https://github.com/ba-st-dependencies/SortFunctions.git',
-  #revision : 'v2',
+  #revision : 'v3',
   #projectSpecFile : 'rowan/project.ston',
   #componentNames : [
     'Deployment'
