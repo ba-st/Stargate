@@ -16,7 +16,7 @@ PharoOperatingSystemInformationProvider class >> providerName [
 { #category : #private }
 PharoOperatingSystemInformationProvider >> environmentInfo [
 
-	^ Smalltalk os environment asDictionary
+  ^ OSEnvironment current asDictionary
 ]
 
 { #category : #querying }
@@ -59,19 +59,18 @@ PharoOperatingSystemInformationProvider >> includeLinuxDetailsOn: details [
 { #category : #private }
 PharoOperatingSystemInformationProvider >> operatingSystemDetails [
 
-	| details |
-
-	details := OrderedDictionary new.
-	Smalltalk os isUnix then: [ self includeLinuxDetailsOn: details ].
-	^ details
+  | details |
+  details := OrderedDictionary new.
+  OSPlatform current isUnix then: [ self includeLinuxDetailsOn: details ].
+  ^ details
 ]
 
 { #category : #private }
 PharoOperatingSystemInformationProvider >> operatingSystemGeneralInfo [
 
-	^ OrderedDictionary new
-		at: 'platform' put: Smalltalk os platformName;
-		at: 'version' put: Smalltalk os version;
-		at: 'subtype' put: Smalltalk os subtype;
-		yourself
+  ^ OrderedDictionary new
+      at: 'platform' put: OSPlatform current platformName;
+      at: 'version' put: OSPlatform current version;
+      at: 'subtype' put: OSPlatform current subtype;
+      yourself
 ]
